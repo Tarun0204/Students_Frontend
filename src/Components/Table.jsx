@@ -1,23 +1,32 @@
-const Table = () => {
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import BASE_URL from './api';
 
-  const students = [
-    {
-      student_id: 1,
-      student_name: 'Rahul',
-      age: 22,
-      gender: 'Male',
-      email: 'rahul@gmail.com',
-      city: 'Vizag'
-    },
-    {
-      student_id: 2,
-      student_name: 'Priya',
-      age: 21,
-      gender: 'Female',
-      email: 'priya@gmail.com',
-      city: 'Hyderabad'
+const Table = ({ refresh, onEdit }) => {
+  const [students, setStudents] = useState([]);
+
+  useEffect(() => {
+    const fetchStudents = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/students`);
+        setStudents(response.data.data);
+      } catch (error) {
+        console.error('Error fetching students:', error);
+      }
+    };
+
+    fetchStudents();
+  }, [refresh]);
+
+  const handleDelete = async (studentId) => {
+    try {
+      await axios.delete(`${BASE_URL}/students/${studentId}`);
+      setStudents(students.filter(student => student.student_id !== studentId));
+      alert('Student deleted successfully');
+    } catch (error) {
+      console.error('Error deleting student:', error);
     }
-  ];
+  }
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-md">
@@ -67,11 +76,11 @@ const Table = () => {
 
                 <td className="p-3 border">
                   <div className="flex gap-2">
-                    <button className="bg-yellow-500 text-white px-3 py-1 rounded">
+                    <button className="bg-yellow-500 text-white px-3 py-1 rounded" onClick={() => onEdit(student)}>
                       Edit
                     </button>
 
-                    <button className="bg-red-600 text-white px-3 py-1 rounded">
+                    <button className="bg-red-600 text-white px-3 py-1 rounded" onClick={() => handleDelete(student.student_id)}>
                       Delete
                     </button>
                   </div>
