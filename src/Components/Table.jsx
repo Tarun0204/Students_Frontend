@@ -32,7 +32,6 @@ const Table = () => {
 
           <thead>
             <tr className="bg-gray-100">
-              <th className="p-3 border">ID</th>
               <th className="p-3 border">Name</th>
               <th className="p-3 border">Age</th>
               <th className="p-3 border">Gender</th>
@@ -45,10 +44,7 @@ const Table = () => {
           <tbody>
             {students.map((student) => (
               <tr key={student.student_id}>
-                <td className="p-3 border">
-                  {student.student_id}
-                </td>
-
+      
                 <td className="p-3 border">
                   {student.student_name}
                 </td>
